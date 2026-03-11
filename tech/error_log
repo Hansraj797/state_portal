@@ -1,0 +1,18 @@
+[18-Jun-2024 05:29:14 UTC] PHP Notice:  Undefined index: sdname in /home/wecdukin/wecdukschemes.in/tech/report.php on line 182
+[18-Jun-2024 05:29:14 UTC] PHP Notice:  Undefined index: sector in /home/wecdukin/wecdukschemes.in/tech/report.php on line 183
+[19-Jun-2024 06:59:29 UTC] PHP Notice:  Undefined variable: district in /home/wecdukin/wecdukschemes.in/tech/mahalaxmi.php on line 67
+[19-Jun-2024 07:00:32 UTC] PHP Notice:  Undefined variable: district in /home/wecdukin/wecdukschemes.in/tech/mahalaxmi.php on line 67
+[19-Jun-2024 07:00:37 UTC] PHP Notice:  Undefined variable: district in /home/wecdukin/wecdukschemes.in/tech/mahalaxmi.php on line 67
+[20-Jun-2024 09:20:37 UTC] PHP Notice:  Undefined variable: district in /home/wecdukin/wecdukschemes.in/tech/mahalaxmi.php on line 67
+[20-Jun-2024 09:37:32 UTC] PHP Notice:  Undefined variable: district in /home/wecdukin/wecdukschemes.in/tech/mahalaxmi.php on line 67
+[25-Jun-2024 06:12:06 UTC] PHP Notice:  Undefined variable: district in /home/wecdukin/wecdukschemes.in/tech/mahalaxmi.php on line 67
+[25-Jun-2024 06:30:03 UTC] PHP Notice:  Undefined variable: district in /home/wecdukin/wecdukschemes.in/tech/mahalaxmi.php on line 67
+[25-Jun-2024 10:16:09 UTC] PHP Notice:  Undefined variable: district in /home/wecdukin/wecdukschemes.in/tech/mahalaxmi.php on line 67
+[25-Jun-2024 10:44:24 UTC] PHP Notice:  Undefined variable: district in /home/wecdukin/wecdukschemes.in/tech/mahalaxmi.php on line 67
+[25-Jun-2024 10:47:52 UTC] PHP Notice:  Undefined variable: district in /home/wecdukin/wecdukschemes.in/tech/mahalaxmi.php on line 67
+[20-Oct-2024 05:52:56 UTC] PHP Warning:  A non-numeric value encountered in /home/wecdukin/wecdukschemes.in/tech/index.php on line 307
+[20-Oct-2024 05:53:32 UTC] PHP Warning:  A non-numeric value encountered in /home/wecdukin/wecdukschemes.in/tech/index.php on line 307
+[20-Oct-2024 05:57:30 UTC] PHP Warning:  A non-numeric value encountered in /home/wecdukin/wecdukschemes.in/tech/index.php on line 307
+[20-Oct-2024 05:58:00 UTC] PHP Warning:  A non-numeric value encountered in /home/wecdukin/wecdukschemes.in/tech/index.php on line 307
+[20-Oct-2024 05:58:05 UTC] PHP Warning:  A non-numeric value encountered in /home/wecdukin/wecdukschemes.in/tech/index.php on line 307
+[21-Oct-2024 07:00:29 UTC] PHP Warning:  A non-numeric value encountered in /home/wecdukin/wecdukschemes.in/tech/index.php on line 307

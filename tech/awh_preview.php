@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+
+<style>
+	.blink {
+		color: #dc3545;
+		font-weight: bold;
+		animation: blinker 1s linear infinite;
+	}
+
+	@keyframes blinker {
+		50% {
+			opacity: 0;
+		}
+	}
+</style>
+<?php require 'head.php'; ?>
+
+<body data-sidebar="colored">
+
+	<!-- <body data-layout="horizontal" data-topbar="dark"> -->
+
+	<!-- Begin page -->
+	<div id="layout-wrapper">
+		<?php require 'navbar.php'; ?>
+		<?php require 'sidebar.php'; ?>
+
+		<div class="main-content">
+			<div class="page-content">
+				<div class="container-fluid">
+					<?php
+					$form_id1 = ''; // Initialize to avoid undefined variable notice
+
+					if (isset($_GET['form_id'])) {
+						$form_id1 = $_GET['form_id'];
+					}
+
+					if ($form_id1 != '') {
+						$form_id = $_SESSION['form_id'] = $form_id1;
+					} else {
+						$form_id = isset($_SESSION['form_id']) ? $_SESSION['form_id'] : '';
+					}
+
+					$sqler = "select * from awh_step1 where form_id='$form_id'";
+					$resulter = mysqli_query($con, $sqler) or die("Error:databaase not conected");
+					while ($row = mysqli_fetch_array($resulter)) {
+
+						$sql = "select * from awh_step2 where form_id='$form_id'";
+						$result = mysqli_query($con, $sql) or die("Error:databaase not conected");
+						while ($row2 = mysqli_fetch_array($result)) {
+
+							$sqli = "select * from awh_step3 where form_id='$form_id'";
+							$resulti = mysqli_query($con, $sqli) or die("Error:databaase not conected");
+							while ($row3 = mysqli_fetch_array($resulti)) {
+
+								$sql4 = "select * from awh_step1_other where form_id='$form_id'";
+								$result4 = mysqli_query($con, $sql4) or die("Error:databaase not conected");
+								while ($row4 = mysqli_fetch_array($result4)) {
+
+					?>
+									<div class="row">
+										<div class="col-md-1"></div>
+										<div class="col-md-10">
+											<div class="card">
+												<div class="card-body">
+													<!-- <h2 class="text-center text-warning">Worker / Helper Profile Page</h2><br> -->
+													<table class="table">
+														<tr>
+															<td> <img src="assets/images/icds.jpg" class="img-responsive"
+																	style="border: 1px solid #ddd; border-radius: 4px; padding: 5px; width: 100px; height: 105px;">
+															</td>
+															<td class="text-center">
+																<h2>महिला सशक्तिकरण एवं बाल विकास विभाग </h2>
+															</td>
+															<td> <img src="assets/images/icds.jpg" class="img-responsive"
+																	style="border: 1px solid #ddd; border-radius: 4px; padding: 5px; width: 100px; height: 105px;">
+															</td>
+														</tr>
+													</table>
+													<table class="table">
+														<th colspan="3">आवेदक का विवरण:</th>
+
+														<tr>
+															<td><b>Form ID:</b></td>
+															<td><?php echo $row['form_id']; ?></td>
+															<td></td>
+															<td rowspan="3"><img src="../assets/awh_doc/<?php echo $row3['pp_img']; ?>"
+																	style="width:100px; height:120px;"></td>
+														</tr>
+														<tr>
+															<td><b>आवेदक का नाम:</b></td>
+															<td><?php echo $row['filer_name']; ?></td>
+															<td></td>
+															<td></td>
+
+														</tr>
+														<tr>
+															<td> <b>आरक्षण श्रेणी:</b></td>
+															<td><?php echo $row['caste_cat']; ?></td>
+															<td><b></b></td>
+															<td></td>
+														</tr>
+
+														<?php
+														if ($row['husb_name'] != '') {
+														?>
+															<tr>
+																<td> <b>पति का नाम:</b></td>
+																<td><?php echo $row['husb_name']; ?></td>
+																<td><b></b></td>
+																<td></td>
+															</tr>
+														<?php } ?>
+														<tr>
+															<td><b>पिता का नाम:</b></td>
+															<td><?php echo $row['fath_name']; ?></td>
+															<td><b>माता का नाम:</b></td>
+															<td><?php echo $row['moth_name']; ?></td>
+														</tr>
+														<tr>
+															<td> <b>मोबाइल नंबर :</b></td>
+															<td><?php echo $row['filer_mob']; ?></td>
+															<td><b>आधार नंबर :</b></td>
+															<td><?php echo $row['adhar_no']; ?></td>
+														</tr>
+
+
+
+														<tr>
+															<td> <b>जन्म तिथि:</b></td>
+															<td><?php echo $row['dob']; ?></td>
+															<td><b>योगदान तिथि:</b></td>
+															<td><?php echo $row['doj']; ?></td>
+														</tr>
+														<tr>
+															<td><b>आंगनबाडी केंद्र का नाम:</b></td>
+															<td><?php echo $row['awc_name']; ?></td>
+															<td><b>आंगनबाडी केंद्र का कोड:</b></td>
+															<td><?php echo $row['awc_code']; ?></td>
+														</tr>
+														<tr>
+															<td> <b>वर्तमान पता:</b></td>
+															<td><?php echo $row['address']; ?></td>
+															<td><b>स्थायी पता:</b></td>
+															<td><?php echo $row['perm_address']; ?></td>
+														</tr>
+														<tr>
+															<td><b>सेक्टर:</b></td>
+															<td><?php echo $row['sector']; ?></td>
+															<td> <b>परियोजना:</b></td>
+															<td><?php echo $row['project_name']; ?></td>
+														</tr>
+
+														<tr>
+
+															<td> <b>शहर:</b></td>
+															<td><?php echo $row['district']; ?></td>
+														</tr>
+													</table>
+													<hr>
+													<table>
+														<tr>
+															<td><label>1. दिव्यांग श्रेणी - </label></td>
+															<td><?php echo $row4['divyang']; ?></td>
+														</tr>
+														<tr>
+															<td><label>2. आयुष्मान कार्ड/ गोल्डन कार्ड अथवा समकक्ष कार्ड संख्या - </label></td>
+															<td><?php echo $row4['ayush_no']; ?></td>
+														</tr>
+														<tr>
+															<td><label>3. क्या आपको आंगनवाड़ी कार्यकर्त्री राज्य स्तरीय पुरस्कार
+																	प्राप्त हुआ है - </label></td>
+															<td><?php echo $row4['state_award']; ?></td>
+														</tr>
+														<tr>
+															<td><label>4. क्या आपको आंगनवाड़ी राष्ट्रीय पुरस्कार प्राप्त हुआ है -
+																</label></td>
+															<td><?php echo $row4['national_award']; ?></td>
+														</tr>
+														<tr>
+															<td><label>5. क्या आप स्वतंत्रता संग्राम सेनानी से सम्बंधित है ? -
+																</label></td>
+															<td><?php echo $row4['senani']; ?></td>
+														</tr>
+														<tr>
+															<td><label>6. क्या आप उत्तराखंड राज्य आंदोलनकारी से सम्बंधित है ? -
+																</label></td>
+															<td><?php echo $row4['andolan']; ?></td>
+														</tr>
+														<tr style="display:none;">
+															<td><label>6. क्या आप आर्थिक रूप से कमज़ोर आयवर्ग (EWS) से सम्बंधित है ? -
+																</label></td>
+															<td><?php echo $row4['ews']; ?></td>
+														</tr>
+														<tr>
+															<td><label>7. क्या आपने समाज शास्त्र अथवा समाज कार्य अथवा गृह विज्ञान में
+																	स्नातक उपाधि प्राप्त की है ? -
+																</label></td>
+															<td><?php echo $row4['sociology']; ?></td>
+														</tr>
+													</table>
+													<br>
+													<hr>
+													<table cellspacing="0" cellpadding="8"
+														style="border-collapse: collapse; text-align: center; width: 100%; border: 1px solid #ccc;">
+														<thead>
+															<tr>
+																<th colspan="3" class="fw-bold"
+																	style="border: 1px solid #ccc; background: #f9f9f9;">
+																	प्रधानमंत्री जीवन ज्योति बीमा योजना (PMJJBY)
+																</th>
+																<th colspan="3" class="fw-bold"
+																	style="border: 1px solid #ccc; background: #f9f9f9;">
+																	प्रधानमंत्री सुरक्षा बीमा योजना (PMSBY)
+																</th>
+															</tr>
+															<tr>
+																<th class="fw-bold" style="border: 1px solid #ccc;">पंजीकरण तिथि</th>
+																<th class="fw-bold" style="border: 1px solid #ccc;">बैंक का नाम</th>
+																<th class="fw-bold" style="border: 1px solid #ccc;">बैंक खाता संख्या
+																</th>
+																<th class="fw-bold" style="border: 1px solid #ccc;">पंजीकरण तिथि</th>
+																<th class="fw-bold" style="border: 1px solid #ccc;">बैंक का नाम</th>
+																<th class="fw-bold" style="border: 1px solid #ccc;">बैंक खाता संख्या
+																</th>
+															</tr>
+														</thead>
+														<tbody>
+															<tr>
+																<td style="border: 1px solid #ccc;">
+																	<?php echo !empty($row4['pmjjby_reg_date']) ? $row4['pmjjby_reg_date'] : "<span style='color:red;'>!</span>"; ?>
+																</td>
+																<td style="border: 1px solid #ccc;">
+																	<?php echo !empty($row4['pmjjby_bank_name']) ? $row4['pmjjby_bank_name'] : "<span style='color:red;'>!</span>"; ?>
+																</td>
+																<td style="border: 1px solid #ccc;">
+																	<?php echo !empty($row4['pmjjby_bank_account']) ? $row4['pmjjby_bank_account'] : "<span style='color:red;'>!</span>"; ?>
+																</td>
+																<td style="border: 1px solid #ccc;">
+																	<?php echo !empty($row4['pmsby_reg_date']) ? $row4['pmsby_reg_date'] : "<span style='color:red;'>!</span>"; ?>
+																</td>
+																<td style="border: 1px solid #ccc;">
+																	<?php echo !empty($row4['pmsby_bank_name']) ? $row4['pmsby_bank_name'] : "<span style='color:red;'>!</span>"; ?>
+																</td>
+																<td style="border: 1px solid #ccc;">
+																	<?php echo !empty($row4['pmsby_bank_account']) ? $row4['pmsby_bank_account'] : "<span style='color:red;'>!</span>"; ?>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+
+													<!----#############################- Education Detail----->
+													<br>
+													<hr>
+													<h4><b><u>शैक्षिक सूचना के बारे में दी जानकारी</u></b></h4>
+													<table class="table" border="1">
+														<th class="fw-bold">कक्षा</th>
+														<th class="fw-bold">बोर्ड/विश्वविद्यालय का नाम</th>
+														<th class="fw-bold">उत्तीर्ण वर्ष</th>
+														<th class="fw-bold">प्रप्तांक</th>
+														<th class="fw-bold">पूर्णांक</th>
+														<th class="fw-bold">प्रतिशत अंक</th>
+														<th class="fw-bold">प्रमाण पत्र</th>
+														<?php
+														if (
+															$row2['fifth_per'] != NULL &&
+															$row2['fifth_per'] != '' &&
+															$row2['fifth_per'] > 0
+														) {
+														?>
+															<tr>
+																<td>पांचवीं कक्षा</td>
+																<td>
+																	<?php echo !empty($row2['fifth_board']) ? $row2['fifth_board'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['fifth_year']) ? $row2['fifth_year'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['fifth_marks']) ? $row2['fifth_marks'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['fifth_tot']) ? $row2['fifth_tot'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php
+																	echo (!empty($row2['fifth_per']) && $row2['fifth_per'] != '0' && $row2['fifth_per'] != '0.00')
+																		? $row2['fifth_per']
+																		: '<span class="blink">! Not Filled</span>';
+																	?>
+																</td>
+																<td><img src="../assets/awh_doc/<?php echo $row3['fift_img']; ?>"
+																		style="width:50px; height:50px;"></td>
+															</tr>
+														<?php } ?>
+
+														<?php
+														if (
+															$row2['eighth_per'] != NULL &&
+															$row2['eighth_per'] != '' &&
+															$row2['eighth_per'] > 0
+														) {
+														?>
+															<tr>
+																<td>आठवीं कक्षा</td>
+																<td>
+																	<?php echo !empty($row2['eighth_board']) ? $row2['eighth_board'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['eighth_year']) ? $row2['eighth_year'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['eighth_marks']) ? $row2['eighth_marks'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['eighth_tot']) ? $row2['eighth_tot'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php
+																	echo (!empty($row2['eighth_per']) && $row2['eighth_per'] != '0' && $row2['eighth_per'] != '0.00')
+																		? $row2['eighth_per']
+																		: '<span class="blink">! Not Filled</span>';
+																	?>
+																</td>
+																<td><img src="../assets/awh_doc/<?php echo $row3['eight_img']; ?>"
+																		style="width:50px; height:50px;"></td>
+															</tr>
+														<?php } ?>
+														<?php
+														if (
+															$row2['high_per'] != NULL &&
+															$row2['high_per'] != '' &&
+															$row2['high_per'] > 0
+														) {
+														?>
+															<tr>
+																<td>दसवी कक्षा</td>
+																<td>
+																	<?php echo !empty($row2['high_board']) ? $row2['high_board'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['high_year']) ? $row2['high_year'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['high_marks']) ? $row2['high_marks'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['high_tot']) ? $row2['high_tot'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php
+																	echo (!empty($row2['high_per']) && $row2['high_per'] != '0' && $row2['high_per'] != '0.00')
+																		? $row2['high_per']
+																		: '<span class="blink">! Not Filled</span>';
+																	?>
+																</td>
+																<td><img src="../assets/awh_doc/<?php echo $row3['ten_img']; ?>"
+																		style="width:50px; height:50px;"></td>
+															</tr>
+														<?php } ?>
+
+														<?php
+														if (
+															$row2['int_per'] != NULL &&
+															$row2['int_per'] != '' &&
+															$row2['int_per'] > 0
+														) {
+														?>
+															<tr>
+																<td>इण्टंरमीडियट</td>
+																<td>
+																	<?php echo !empty($row2['int_board']) ? $row2['int_board'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['int_year']) ? $row2['int_year'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['int_marks']) ? $row2['int_marks'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['int_tot']) ? $row2['int_tot'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php
+																	echo (!empty($row2['int_per']) && $row2['int_per'] != '0' && $row2['int_per'] != '0.00')
+																		? $row2['int_per']
+																		: '<span class="blink">! Not Filled</span>';
+																	?>
+																</td>
+																<td><img src="../assets/awh_doc/<?php echo $row3['twel_img']; ?>"
+																		style="width:50px; height:50px;"></td>
+															</tr>
+														<?php } ?>
+
+														<?php
+														if (
+															$row2['grad_per'] != NULL &&
+															$row2['grad_per'] != '' &&
+															$row2['grad_per'] > 0
+														) {
+														?>
+															<tr>
+																<td>स्नातक</td>
+																<td>
+																	<?php echo !empty($row2['grad_board']) ? $row2['grad_board'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['grad_year']) ? $row2['grad_year'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['grad_marks']) ? $row2['grad_marks'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['grad_tot']) ? $row2['grad_tot'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php
+																	echo (!empty($row2['grad_per']) && $row2['grad_per'] != '0' && $row2['grad_per'] != '0.00')
+																		? $row2['grad_per']
+																		: '<span class="blink">! Not Filled</span>';
+																	?>
+																</td>
+																<td><img src="../assets/awh_doc/<?php echo $row3['grad_img']; ?>"
+																		style="width:50px; height:50px;"></td>
+															</tr>
+														<?php } ?>
+														<?php
+														if (
+															$row2['pgrad_per'] != NULL &&
+															$row2['pgrad_per'] != '' &&
+															$row2['pgrad_per'] > 0
+														) {
+														?>
+															<tr>
+																<td>स्नातकोत्तर</td>
+																<td>
+																	<?php echo !empty($row2['pgrad_board']) ? $row2['pgrad_board'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['pgrad_year']) ? $row2['pgrad_year'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['pgrad_marks']) ? $row2['pgrad_marks'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row2['pgrad_tot']) ? $row2['pgrad_tot'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php
+																	echo (!empty($row2['pgrad_per']) && $row2['pgrad_per'] != '0' && $row2['pgrad_per'] != '0.00')
+																		? $row2['pgrad_per']
+																		: '<span class="blink">! Not Filled</span>';
+																	?>
+																</td>
+																<td><img src="../assets/awh_doc/<?php echo $row3['pgrad_img']; ?>"
+																		style="width:50px; height:50px;"></td>
+															</tr>
+														<?php } ?>
+														<?php
+														$sql = "SELECT * FROM awh_step2_other where form_id='$form_id' and other_per>0 and other_per IS NOT NULL AND other_per != ''";
+														$result = mysqli_query($con, $sql) or die("Error:databaase not conected :104");
+														while ($row1 = mysqli_fetch_array($result)) {
+														?>
+															<tr>
+																<td>
+																	<?php echo !empty($row1['edu']) ? $row1['edu'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row1['other_board']) ? $row1['other_board'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row1['other_year']) ? $row1['other_year'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row1['other_marks']) ? $row1['other_marks'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php echo !empty($row1['other_tot']) ? $row1['other_tot'] : '<span class="blink">! Not Filled</span>'; ?>
+																</td>
+
+																<td>
+																	<?php
+																	echo (!empty($row1['other_per']) && $row1['other_per'] != '0' && $row1['other_per'] != '0.00')
+																		? $row1['other_per']
+																		: '<span class="blink">! Not Filled</span>';
+																	?>
+																</td>
+																<td><img src="../assets/awh_doc/<?php echo $row1['other_img']; ?>"
+																		style="width:50px; height:50px;"></td>
+															</tr>
+														<?php }
+														$has_academic = (
+															($row2['fifth_per'] != NULL && $row2['fifth_per'] != '' && $row2['fifth_per'] > 0) ||
+															($row2['eighth_per'] != NULL && $row2['eighth_per'] != '' && $row2['eighth_per'] > 0) ||
+															($row2['high_per'] != NULL && $row2['high_per'] != '' && $row2['high_per'] > 0) ||
+															($row2['int_per'] != NULL && $row2['int_per'] != '' && $row2['int_per'] > 0) ||
+															($row2['grad_per'] != NULL && $row2['grad_per'] != '' && $row2['grad_per'] > 0) ||
+															($row2['pgrad_per'] != NULL && $row2['pgrad_per'] != '' && $row2['pgrad_per'] > 0)
+														);
+
+														// Count other qualifications
+														$sql = "SELECT COUNT(*) as cnt FROM awh_step2_other WHERE form_id='$form_id'";
+														$result = mysqli_query($con, $sql);
+														$rowCount = mysqli_fetch_assoc($result)['cnt'];
+
+														// If no academic data and no other qualification
+														if (!$has_academic && $rowCount == 0) {
+															echo '<tr><td colspan="7" style="text-align:center;">No records entered.</td></tr>';
+														}
+														?>
+													</table>
+													<hr>
+													<!----#############################- Document Detail----->
+													<u>
+														<h4><b>अपलोड दस्तावेजों का विवरण</b></h4>
+													</u>
+
+													<table class="table" border="1">
+
+														<tr>
+															<td>स्थाई निवास/मूल निवास प्रमाण पत्र</td>
+															<td>
+																<?php if (!empty($row3['niwas_img'])) { ?>
+																	<img src="../assets/awh_doc/<?php echo $row3['niwas_img']; ?>"
+																		style="width:100px; height:100px;">
+																<?php } else { ?>
+																	<span style="color:red;">❌ Not Applicable</span>
+																<?php } ?>
+															</td>
+
+															<td>योगदान आख्या</td>
+															<td>
+																<?php if (!empty($row3['join_img'])) { ?>
+																	<img src="../assets/awh_doc/<?php echo $row3['join_img']; ?>"
+																		style="width:100px; height:100px;">
+																<?php } else { ?>
+																	<span style="color:red;">❌ Not Applicable</span>
+																<?php } ?>
+															</td>
+														</tr>
+
+														<tr>
+															<td>नियुक्ति पत्र </td>
+															<td>
+																<?php if (!empty($row3['appoint_img'])) { ?>
+																	<img src="../assets/awh_doc/<?php echo $row3['appoint_img']; ?>"
+																		style="width:100px; height:100px;">
+																<?php } else { ?>
+																	<span style="color:red;">❌ Not Applicable</span>
+																<?php } ?>
+															</td>
+
+
+															<td>राज्य स्तरीय पुरस्कार</td>
+															<td>
+																<?php if (!empty($row3['state_award_img'])) { ?>
+																	<img src="../assets/awh_doc/<?php echo $row3['state_award_img']; ?>"
+																		style="width:100px; height:100px;">
+																<?php } else { ?>
+																	<span style="color:red;">❌ Not Applicable</span>
+																<?php } ?>
+															</td>
+														</tr>
+
+														<tr>
+
+
+															<td>राष्ट्रीय पुरस्कार</td>
+															<td>
+																<?php if (!empty($row3['national_award_img'])) { ?>
+																	<img src="../assets/awh_doc/<?php echo $row3['national_award_img']; ?>"
+																		style="width:100px; height:100px;">
+																<?php } else { ?>
+																	<span style="color:red;">❌ Not Applicable</span>
+																<?php } ?>
+															</td>
+															<td>दिव्यांग प्रमाणपत्र</td>
+															<td>
+																<?php if (!empty($row3['divyang_img'])) { ?>
+																	<img src="../assets/awh_doc/<?php echo $row3['divyang_img']; ?>"
+																		style="width:100px; height:100px;">
+																<?php } else { ?>
+																	<span style="color:red;">❌ Not Applicable</span>
+																<?php } ?>
+															</td>
+														</tr>
+
+														<tr>
+
+
+															<td>स्वतंत्रता संग्राम सेनानी प्रमाणपत्र</td>
+															<td>
+																<?php if (!empty($row3['senani_img'])) { ?>
+																	<img src="../assets/awh_doc/<?php echo $row3['senani_img']; ?>"
+																		style="width:100px; height:100px;">
+																<?php } else { ?>
+																	<span style="color:red;">❌ Not Applicable</span>
+																<?php } ?>
+															</td>
+															<td>उत्तराखंड आंदोलनकारी प्रमाणपत्र</td>
+															<td>
+																<?php if (!empty($row3['andolan_img'])) { ?>
+																	<img src="../assets/awh_doc/<?php echo $row3['andolan_img']; ?>"
+																		style="width:100px; height:100px;">
+																<?php } else { ?>
+																	<span style="color:red;">❌ Not Applicable</span>
+																<?php } ?>
+															</td>
+														</tr>
+
+														<tr>
+															<td style="display:none;">EWS प्रमाण पत्र</td>
+															<td style="display:none;">
+																<?php if (!empty($row3['ews_img'])) { ?>
+																	<img src="../assets/awh_doc/<?php echo $row3['ews_img']; ?>"
+																		style="width:100px; height:100px;">
+																<?php } else { ?>
+																	<span style="color:red;">❌ Not Applicable</span>
+																<?php } ?>
+															</td>
+
+															<td>जाति प्रमाणपत्र</td>
+															<td>
+																<?php if (!empty($row3['caste_img'])) { ?>
+																	<img src="../assets/awh_doc/<?php echo $row3['caste_img']; ?>"
+																		style="width:100px; height:100px;">
+																<?php } else { ?>
+																	<span style="color:red;">❌ Not Applicable</span>
+																<?php } ?>
+															</td>
+
+															<td style="display:none;">अनुभव प्रमाण पत्र</td>
+															<td style="display:none;">
+																<?php if (!empty($row3['workexp_img'])) { ?>
+																	<img src="../assets/awh_doc/<?php echo $row3['workexp_img']; ?>"
+																		style="width:100px; height:100px;">
+																<?php } else { ?>
+																	<span style="color:red;">❌ Not Applicable</span>
+																<?php } ?>
+															</td>
+														</tr>
+
+													</table>
+
+
+													<table class="table">
+														<tr>
+															<th><b>प्रार्थी की घोषणा :- </b></th>
+														</tr>
+														<tr>
+															<td>
+																<b>
+																	उपरोक्त भरी गई समस्त जानकारी मेरे द्वारा पूर्णतयः सत्यापित है
+																	एवं सही है।
+																	यदि कोई जानकारी उपरोक्त में अंकित है और गलत पाई जाती है तो विभाग
+																	द्वारा
+																	नियामानुसार कार्यवाही की जा सकती है जिसकी सम्पूर्ण जिम्मेदारी
+																	प्रार्थी की होगी।
+																</b>
+															</td>
+														</tr>
+														<tr>
+															<td><img src="../assets/awh_doc/<?php echo $row3['sign_img']; ?>"
+																	style="width:50px; height:40px;"><br>
+																<?php echo $row['filer_name']; ?>
+															</td>
+														</tr></b>
+
+														<th><b>सुपरवाइजर की घोषणा :- </b> </th>
+														<tr>
+															<td>
+																<b>उपरोक्त भरी गई समस्त जानकारी मेरे द्वारा पूर्णतयः सत्यापित है एवं मूल अभिलेखों से मिलान कर सही पाई गई है।</b>
+															</td>
+														</tr>
+
+													</table>
+												</div>
+											</div>
+										</div> <!-- end col -->
+										<div class="col-md-1"></div>
+
+									</div>
+
+					<?php }
+							}
+						}
+					}
+					?>
+					<!-- profile contant section -->
+
+					<!-- end user profile section -->
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<?php include 'bottom_links.php'; ?>
+</body>
+
+</html>
